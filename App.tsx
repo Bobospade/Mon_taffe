@@ -14,11 +14,15 @@ function App() {
 
   // Effet pour gérer la transition
   useEffect(() => {
-    const timer = setTimeout(() => {
-      setShowSplash(false);
-    }, 3000); // 3 secondes
-    return () => clearTimeout(timer);
-  }, []);
+  const timer = setTimeout(() => {
+    setShowSplash(false);
+  }, 3000);
+  // Désactive le splash immédiatement en prod si besoin
+  if (process.env.NODE_ENV === 'production') {
+    setShowSplash(false);
+  }
+  return () => clearTimeout(timer);
+}, []);
 
   const handleSubscribeClick = useCallback(() => {
     setSelectedPost(null);
